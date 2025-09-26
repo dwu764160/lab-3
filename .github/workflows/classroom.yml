@@ -1,0 +1,51 @@
+name: GitHub Classroom Workflow
+
+on:
+  - push
+  - workflow_dispatch
+
+permissions:
+  checks: write
+  actions: read
+  contents: read
+
+jobs:
+  private-autograding:
+    runs-on: ubuntu-latest
+    if: github.actor != 'github-classroom[bot]'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: student-submission
+
+      - name: Clone Private Test Repository
+        run: |
+          git clone https://${{secrets.token}}@github.com/CSCE-313-FA25-Kebo/lab-3-solution.git private-tests
+          
+      - name: Setup Test Environment
+        run: |
+          # Copy private test script to current directory
+          cp private-tests/lab3-tests.sh ./
+          chmod +x lab3-tests.sh
+          cp -r private-tests/.github ./
+          ls student-submission/.github/classroom
+
+      - name: Prepare Submission
+        run: |
+          # Move student submission to the correct location
+          mv student-submission/* .
+          
+      - name: Run Private Tests
+        run: |
+          # Run the private test script
+          timeout 300 make privatetest | tee .gradefile
+
+      - name: GitHub Classroom Autograding
+        uses: education/autograding@v1
+        
+      - name: Cleanup
+        if: always()
+        run: |
+          # Remove sensitive test files
+          rm -rf private-tests
+          rm -f lab3-tests.sh

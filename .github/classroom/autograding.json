@@ -1,0 +1,74 @@
+{
+  "tests": [
+    {
+      "name": "Signal Handler Declaration and Setup",
+      "setup": "",
+      "run": "grep \"All signal handlers are properly installed\" .gradefile",
+      "input": "",
+      "output": "",
+      "comparison": "included",
+      "timeout": 5,
+      "points": 20
+    },
+    {
+      "name": "SIGINT Handler Implementation",
+      "setup": "",
+      "run": "grep \"SIGINT handler works correctly - shutdown flag set\" .gradefile",
+      "input": "",
+      "output": "",
+      "comparison": "included",
+      "timeout": 5,
+      "points": 10
+    },
+    {
+      "name": "SIGALRM Handler Implementation",
+      "setup": "",
+      "run": "grep \"SIGALRM handler works correctly - timeout detected\" .gradefile",
+      "input": "",
+      "output": "",
+      "comparison": "included",
+      "timeout": 5,
+      "points": 10
+    },
+    {
+      "name": "SIGCHLD Handler Server Registry Update",
+      "setup": "",
+      "run": "grep \"SIGCHLD handler correctly detected child process termination\" .gradefile",
+      "input": "",
+      "output": "",
+      "comparison": "included",
+      "timeout": 5,
+      "points": 10
+    },
+    {
+      "name": "Timeout Mechanism Implementation",
+      "setup": "",
+      "run": "grep \"All timeout tests passed\" .gradefile",
+      "input": "",
+      "output": "",
+      "comparison": "included",
+      "timeout": 5,
+      "points": 15
+    },
+    {
+      "name": "Signal Blocking and Unblocking",
+      "setup": "",
+      "run": "grep \"SIGINT blocking/unblocking works correctly\" .gradefile",
+      "input": "",
+      "output": "",
+      "comparison": "included",
+      "timeout": 5,
+      "points": 20
+    },
+    {
+      "name": "Server Registration and Transaction Protection",
+      "setup": "",
+      "run": "grep \"All three required servers are properly registered!\" .gradefile",
+      "input": "",
+      "output": "",
+      "comparison": "included",
+      "timeout": 5,
+      "points": 15
+    }
+  ]
+}
