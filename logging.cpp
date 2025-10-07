@@ -10,14 +10,6 @@
 
 using namespace std;
 
-string get_timestamp() {
-    auto now = chrono::system_clock::now();
-    time_t time = chrono::system_clock::to_time_t(now);
-    stringstream ss;
-    ss << put_time(localtime(&time), "%Y-%m-%d %H:%M:%S");
-    return ss.str();
-}
-
 int main(int argc, char* argv[]) {
     // Default log file if not specified
     string log_file = "system.log";

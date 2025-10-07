@@ -11,22 +11,6 @@
 using namespace std;
 using namespace SignalHandling;
 
-// Global variable to demonstrate memory isolation
-int global_var = 100;
-
-void print_process_info(const string& label, int* heap_var, int stack_var, int* stack_var_addr, const string& outfile) {
-    // DONE: fill in the comments below
-    ofstream f(outfile, ios::app);
-    f << label << endl;
-    f << "PID: " << getpid() << endl;
-    f << "PPID: " << getppid() << endl;
-    f << "Global variable address: " << &global_var << " value: " << global_var << endl;
-    f << "Stack variable address: " << stack_var_addr << " value: " << stack_var << endl;
-    f << "Heap variable address: " << heap_var << " value: " << *heap_var << endl;
-    f << "----------------------------------------" << endl;
-    f.close();
-}
-
 void print_menu() {
     cout << "\n=== Banking System Menu ===\n"
          << "1. Login\n"
@@ -39,11 +23,6 @@ void print_menu() {
          << "8. Server Status\n"   // New option
          << "0. Exit\n"
          << "Enter choice: ";
-}
-
-void empty_file(const string& filename) {
-    ofstream clear_file(filename, ios::trunc);
-    clear_file.close();
 }
 
 void clear_input() {
@@ -87,15 +66,6 @@ int main() {
     // Initialize signal handling
     SignalHandling::setup_handlers();
     SignalHandling::log_signal_event("Client started");
-    
-    // Stack variable to demonstrate memory isolation
-    int stack_var = 200;
-    
-    // Heap variable to demonstrate memory isolation
-    int* heap_var = new int(300);
-
-    empty_file("parent_attributes.txt");
-    print_process_info("Parent process before fork:", heap_var, stack_var, &stack_var, "parent_attributes.txt");
 
     // Start servers
     cout << "Starting servers..." << endl;
@@ -113,15 +83,6 @@ int main() {
         exit(1);
     }
     if (pid == 0) { // Child process
-        // Modify these values to demonstrate memory isolation
-        global_var++;
-        stack_var++;
-        (*heap_var)++;
-
-        // Do not change this string
-        empty_file("finance_attributes.txt");
-        print_process_info("Parent process before fork:", heap_var, stack_var, &stack_var, "finance_attributes.txt");
-        
         char* args[] = {(char*)"./finance", (char*)"-m", (char*)to_string(max_account).c_str(), nullptr};
         execvp(args[0], args);
         perror("Execvp failed");
@@ -145,15 +106,6 @@ int main() {
         exit(1);
     }
     if (pid == 0) { // Child process
-        // Modify these values to demonstrate memory isolation
-        global_var += 2;
-        stack_var += 2;
-        (*heap_var) += 2;
-        
-        // Do not change this string
-        empty_file("logging_attributes.txt");
-        print_process_info("Parent process before fork:", heap_var, stack_var, &stack_var, "logging_attributes.txt");
-
         char* args[] = {(char*)"./logging", (char*)"-f", (char*)log_file_name.c_str(), nullptr};
         execvp(args[0], args);
         perror("Execvp failed");
@@ -198,15 +150,6 @@ int main() {
         exit(1);
     }
     if (file_pid == 0) {
-        // Modify these values to demonstrate memory isolation
-        global_var += 3;
-        stack_var += 3;
-        (*heap_var) += 3;
-        
-        // Do not change this string
-        empty_file("file_attributes.txt");
-        print_process_info("Parent process before fork:", heap_var, stack_var, &stack_var, "file_attributes.txt");
-        
         execvp(file_args[0], file_args);
         perror("File server exec failed");
         exit(1);
@@ -676,12 +619,7 @@ int main() {
     log_signal_event("Waiting for child processes");
     while(wait(NULL) > 0);
     log_signal_event("All child processes terminated");
-
-    // print parent process info after children finish
-    print_process_info("Parent process after children finish:", heap_var, stack_var, &stack_var, "parent_attributes.txt");
     
-    delete heap_var;
-    log_signal_event("Client shutdown complete");
     cout << "Shutdown complete.\n";
     
     return 0;
